@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nearby Basketball Courts — Sydney</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Pickup Courts — Sydney</h1>
+    <p class="lead">Find nearby basketball courts and join or create local pickup games.</p>
+  </header>
+
+  <main class="layout">
+    <section id="map" class="map" aria-label="Map showing nearby basketball courts"></section>
+
+    <aside id="sidebar" class="sidebar" aria-labelledby="sidebar-title">
+      <h2 id="sidebar-title">Nearby Courts & Games</h2>
+      
+      <!-- Sport filter buttons -->
+      <fieldset class="filter-group">
+        <legend>Sport type</legend>
+        <label class="filter-label">
+          <input type="radio" name="sport" value="basketball" checked>
+          Basketball
+        </label>
+        <label class="filter-label">
+          <input type="radio" name="sport" value="soccer">
+          Soccer
+        </label>
+        <label class="filter-label">
+          <input type="radio" name="sport" value="tennis">
+          Tennis
+        </label>
+        <label class="filter-label">
+          <input type="radio" name="sport" value="volleyball">
+          Volleyball
+        </label>
+        <label class="filter-label">
+          <input type="radio" name="sport" value="netball">
+          Netball
+        </label>
+        <label class="filter-label">
+          <input type="radio" name="sport" value="badminton">
+          Badminton
+        </label>
+      </fieldset>
+
+      <!-- Nearby Games Section -->
+      <div class="games-section">
+        <h3>Upcoming Games Nearby</h3>
+        <div id="nearby-games" class="nearby-games" role="list"></div>
+      </div>
+
+      <!-- Nearby Courts Section -->
+      <div class="courts-section">
+        <h3>Nearby Courts</h3>
+        <div id="courts-list" class="courts-list" role="list"></div>
+      </div>
+
+      <button id="recenter" class="btn">Recenter to my location</button>
+      <p class="note">Tap a marker to view court details and pickup games.</p>
+    </aside>
+  </main>
+
+  <!-- Modal for creating a new pickup game -->
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <button id="close-modal" class="close" aria-label="Close">×</button>
+      <h3 id="modal-title">Create a Pickup Game</h3>
+      <form id="game-form">
+        <input type="hidden" id="game-place-id" name="placeId">
+        <label for="game-time">Time</label>
+        <input id="game-time" name="time" type="datetime-local" required>
+
+        <label for="game-skill">Skill level</label>
+        <select id="game-skill" name="skill" required>
+          <option value="Any">Any</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+
+        <label for="game-max">Max players</label>
+        <input id="game-max" name="maxPlayers" type="number" min="2" max="20" value="10" required>
+
+        <button type="submit" class="btn primary">Create Game</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <small>Make sure to add your Google Maps API key in the script URL in this file to enable the map.</small>
+  </footer>
+
+  <!-- Load the Maps JavaScript API with the provided API key -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDl-MtEZFvAkeLgWuGhPvZZCz1lJlwnTVg&libraries=places&callback=initMap" async defer></script>
+  
+  <script src="script.js" defer></script>
+</body>
+</html>
